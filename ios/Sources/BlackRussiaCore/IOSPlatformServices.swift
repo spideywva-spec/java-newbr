@@ -50,7 +50,6 @@ public final class IOSNotificationService {
                 completion(granted)
             }
         }
-        #endif
     }
 
     public func schedule(title: String, body: String, seconds: Double = 1) {
@@ -67,6 +66,7 @@ public final class IOSNotificationService {
         UNUserNotificationCenter.current().add(request)
     }
 }
+#endif
 
 public final class IOSLocalTelemetry {
     private let storageURL: URL
