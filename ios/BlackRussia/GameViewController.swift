@@ -13,6 +13,7 @@ final class GameViewController: UIViewController, GameStatusDelegate, MTKViewDel
     private let nativeBridge = NativeGameBridge()
     private var displayLink: CADisplayLink?
     private let metalView = MTKView()
+    private var hasPresentedServerSelection = false
     private let chatField: UITextField = {
         let field = UITextField()
         field.translatesAutoresizingMaskIntoConstraints = false
@@ -111,6 +112,12 @@ final class GameViewController: UIViewController, GameStatusDelegate, MTKViewDel
         )
         bridge.resume()
         displayLink?.isPaused = false
+        if !hasPresentedServerSelection {
+            hasPresentedServerSelection = true
+            let controller = ServerSelectionViewController(bridge: bridge)
+            controller.modalPresentationStyle = .overFullScreen
+            present(controller, animated: true)
+        }
     }
 
     override func viewWillTransition(to size: CGSize, with coordinator: UIViewControllerTransitionCoordinator) {

@@ -181,6 +181,70 @@ final class GenericFeatureViewController: FeatureContainerViewController {
     }
 }
 
+final class ServerSelectionViewController: FeatureContainerViewController, UITableViewDataSource, UITableViewDelegate {
+    private let networkClient = IOSNetworkClient()
+    private let tableView = UITableView()
+    private var servers: [IOSServerEntry] = []
+
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = UIColor.black.withAlphaComponent(0.65)
+        tableView.translatesAutoresizingMaskIntoConstraints = false
+        tableView.backgroundColor = .clear
+        tableView.separatorStyle = .none
+        tableView.dataSource = self
+        tableView.delegate = self
+
+        let panel = makePanel()
+        panel.addSubview(tableView)
+        NSLayoutConstraint.activate([
+            tableView.topAnchor.constraint(equalTo: panel.topAnchor, constant: 12),
+            tableView.leadingAnchor.constraint(equalTo: panel.leadingAnchor, constant: 12),
+            tableView.trailingAnchor.constraint(equalTo: panel.trailingAnchor, constant: -12),
+            tableView.bottomAnchor.constraint(equalTo: panel.bottomAnchor, constant: -12)
+        ])
+
+        networkClient.fetchServers { [weak self] result in
+            DispatchQueue.main.async {
+                switch result {
+                case .success(let servers):
+                    self?.servers = servers
+                    self?.tableView.reloadData()
+                case .failure:
+                    self?.servers = [
+                        IOSServerEntry(id: 1, name: "Основной сервер", host: "94.198.51.12", port: 2603)
+                    ]
+                    self?.tableView.reloadData()
+                }
+            }
+        }
+    }
+
+    func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
+        servers.count
+    }
+
+    func tableView(_ tableView: UITableView, cellForRowAt indexPath: IndexPath) -> UITableViewCell {
+        let server = servers[indexPath.row]
+        let cell = UITableViewCell(style: .subtitle, reuseIdentifier: nil)
+        cell.backgroundColor = .clear
+        cell.textLabel?.textColor = .white
+        cell.textLabel?.text = server.name
+        cell.detailTextLabel?.textColor = UIColor.white.withAlphaComponent(0.65)
+        cell.detailTextLabel?.text = "\(server.host):\(server.port) · \(server.online)/\(server.maxOnline)"
+        return cell
+    }
+
+    func tableView(_ tableView: UITableView, didSelectRowAt indexPath: IndexPath) {
+        tableView.deselectRow(at: indexPath, animated: true)
+        let server = servers[indexPath.row]
+        do {
+            try bridge.connectServer(host: server.host, port: server.port, nick: "Player")
+        } catch {}
+        dismiss(animated: true)
+    }
+}
+
 final class ChatViewController: FeatureContainerViewController, UITableViewDataSource {
     private var model = ChatPacketModel()
     private let tableView = UITableView()

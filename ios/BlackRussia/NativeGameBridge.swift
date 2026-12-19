@@ -11,8 +11,7 @@ final class NativeGameBridge: NativeGameBridgeProtocol {
     func initialize(width: Int, height: Int, nick: String, parameters: Data) throws {
         engine.initialize(withNick: nick)
         engine.setParameters(parameters)
-        engine.connect(toHost: "94.198.51.12", port: 2603, nick: nick)
-        statusDelegate?.gameDidUpdateStatus("Подключение: 94.198.51.12:2603")
+        statusDelegate?.gameDidUpdateStatus("Загрузка серверов")
     }
 
     func resize(width: Int, height: Int) {
@@ -75,6 +74,11 @@ final class NativeGameBridge: NativeGameBridgeProtocol {
 
     func requestClass(_ classID: Int) throws {
         _ = engine.requestClass(Int32(classID))
+    }
+
+    func connectServer(host: String, port: Int, nick: String) throws {
+        _ = engine.connect(toHost: host, port: UInt16(port), nick: nick)
+        statusDelegate?.gameDidUpdateStatus("Подключение: \(host):\(port)")
     }
 
     func sendJSON(guiID: Int, payload: Data) throws {
