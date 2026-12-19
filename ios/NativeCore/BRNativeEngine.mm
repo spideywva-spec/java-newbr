@@ -60,11 +60,11 @@
     if (payload.empty()) {
         return nil;
     }
-
-    - (void)sendTouchWithAction:(int32_t)action pointerID:(int32_t)pointerID x:(int32_t)x y:(int32_t)y {
-        _engine->sendTouch(action, pointerID, x, y);
-    }
     return [NSData dataWithBytes:payload.data() length:payload.size()];
+}
+
+- (void)sendTouchWithAction:(int32_t)action pointerID:(int32_t)pointerID x:(int32_t)x y:(int32_t)y {
+    _engine->sendTouch(action, pointerID, x, y);
 }
 
 @end
