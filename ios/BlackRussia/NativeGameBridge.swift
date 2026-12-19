@@ -56,6 +56,23 @@ final class NativeGameBridge: NativeGameBridgeProtocol {
         statusDelegate?.gameDidUpdateStatus("Chat: \(text)")
     }
 
+    func sendServerCommand(_ command: String) throws {
+        _ = engine.sendServerCommand(command)
+    }
+
+    func sendDialogResponse(dialogID: Int, buttonID: Int, listItem: Int, input: String) throws {
+        _ = engine.sendDialogResponse(
+            withDialogID: UInt16(dialogID),
+            buttonID: UInt8(buttonID),
+            listItem: UInt16(listItem),
+            input: input
+        )
+    }
+
+    func requestClass(_ classID: Int) throws {
+        _ = engine.requestClass(Int32(classID))
+    }
+
     func sendJSON(guiID: Int, payload: Data) throws {
         engine.sendJSON(withGuiID: Int32(guiID), payload: payload)
         statusDelegate?.gameDidUpdateStatus("GUI \(guiID): JSON received")

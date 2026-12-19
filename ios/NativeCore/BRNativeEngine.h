@@ -10,6 +10,9 @@
 - (void)pause;
 - (void)resume;
 - (BOOL)sendChatMessage:(nonnull NSString *)message;
+- (BOOL)sendServerCommand:(nonnull NSString *)command;
+- (BOOL)sendDialogResponseWithDialogID:(uint16_t)dialogID buttonID:(uint8_t)buttonID listItem:(uint16_t)listItem input:(nonnull NSString *)input;
+- (BOOL)requestClass:(int32_t)classID;
 - (BOOL)sendJSONWithGuiID:(int32_t)guiID payload:(nonnull NSData *)payload;
 - (void)sendTouchWithAction:(int32_t)action pointerID:(int32_t)pointerID x:(int32_t)x y:(int32_t)y;
 - (nullable NSData *)lastPacketPayload;

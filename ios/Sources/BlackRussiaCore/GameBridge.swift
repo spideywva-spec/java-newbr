@@ -11,6 +11,9 @@ public protocol NativeGameBridgeProtocol: AnyObject {
     func pause()
     func resume()
     func sendChatMessage(_ text: String) throws
+    func sendServerCommand(_ command: String) throws
+    func sendDialogResponse(dialogID: Int, buttonID: Int, listItem: Int, input: String) throws
+    func requestClass(_ classID: Int) throws
     func sendJSON(guiID: Int, payload: Data) throws
     func sendTouch(action: Int, pointerID: Int, x: Int, y: Int)
 }
@@ -57,6 +60,26 @@ public final class GameBridge {
     public func sendChatMessage(_ text: String) throws {
         guard isInitialized else { throw GameBridgeError.invalidPayload }
         try nativeBridge?.sendChatMessage(text)
+    }
+
+    public func sendServerCommand(_ command: String) throws {
+        guard isInitialized else { throw GameBridgeError.invalidPayload }
+        try nativeBridge?.sendServerCommand(command)
+    }
+
+    public func sendDialogResponse(dialogID: Int, buttonID: Int, listItem: Int, input: String) throws {
+        guard isInitialized else { throw GameBridgeError.invalidPayload }
+        try nativeBridge?.sendDialogResponse(
+            dialogID: dialogID,
+            buttonID: buttonID,
+            listItem: listItem,
+            input: input
+        )
+    }
+
+    public func requestClass(_ classID: Int) throws {
+        guard isInitialized else { throw GameBridgeError.invalidPayload }
+        try nativeBridge?.requestClass(classID)
     }
 
     public func sendJSON(guiID: Int, object: [String: Any]) throws {

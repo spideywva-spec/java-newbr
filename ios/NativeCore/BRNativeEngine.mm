@@ -51,6 +51,23 @@
     return _engine->sendChatMessage(message.UTF8String ?: "");
 }
 
+- (BOOL)sendServerCommand:(NSString *)command {
+    return _engine->sendServerCommand(command.UTF8String ?: "");
+}
+
+- (BOOL)sendDialogResponseWithDialogID:(uint16_t)dialogID buttonID:(uint8_t)buttonID listItem:(uint16_t)listItem input:(NSString *)input {
+    return _engine->sendDialogResponse(
+        dialogID,
+        buttonID,
+        listItem,
+        input.UTF8String ?: ""
+    );
+}
+
+- (BOOL)requestClass:(int32_t)classID {
+    return _engine->requestClass(classID);
+}
+
 - (BOOL)sendJSONWithGuiID:(int32_t)guiID payload:(NSData *)payload {
     return _engine->sendJSON(guiID, static_cast<const char *>(payload.bytes), payload.length);
 }
