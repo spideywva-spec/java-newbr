@@ -60,11 +60,11 @@
     if (payload.empty()) {
         return nil;
     }
-
-    - (int32_t)lastPacketGuiID {
-        return static_cast<int32_t>(_engine->takeLastGuiID());
-    }
     return [NSData dataWithBytes:payload.data() length:payload.size()];
+}
+
+- (int32_t)lastPacketGuiID {
+    return static_cast<int32_t>(_engine->takeLastGuiID());
 }
 
 - (void)sendTouchWithAction:(int32_t)action pointerID:(int32_t)pointerID x:(int32_t)x y:(int32_t)y {
