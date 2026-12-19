@@ -106,4 +106,13 @@ final class GameBridgeTests: XCTestCase {
         let client = IOSNetworkClient()
         XCTAssertNotNil(client)
     }
+
+    func testLocalTelemetryRoundTrip() throws {
+        let temporary = FileManager.default.temporaryDirectory
+            .appendingPathComponent("telemetry-\(UUID().uuidString).json")
+        let telemetry = IOSLocalTelemetry(storageURL: temporary)
+        telemetry.record(["event": "launch", "screen": 38])
+        XCTAssertEqual(telemetry.load().first?["event"] as? String, "launch")
+        try telemetry.clear()
+    }
 }
