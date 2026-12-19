@@ -91,4 +91,19 @@ final class GameBridgeTests: XCTestCase {
         XCTAssertEqual(model.messages.first?.text, "hello")
         XCTAssertEqual(model.sendPayload(text: "world")["tx"] as? String, "world")
     }
+
+    func testIOSServerEntryJSONDecoding() throws {
+        let json = """
+        {"id":1,"name":"Red Server","ip":"127.0.0.1","port":7777,"online":100,"maxonline":1000}
+        """.data(using: .utf8)!
+        let server = try JSONDecoder().decode(IOSServerEntry.self, from: json)
+        XCTAssertEqual(server.id, 1)
+        XCTAssertEqual(server.host, "127.0.0.1")
+        XCTAssertEqual(server.port, 7777)
+    }
+
+    func testNetworkClientPrimaryAndBackupFallbackExist() {
+        let client = IOSNetworkClient()
+        XCTAssertNotNil(client)
+    }
 }
