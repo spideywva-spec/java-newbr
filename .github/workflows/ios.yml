@@ -1,0 +1,39 @@
+name: iOS build
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: macos-15
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install XcodeGen
+        run: brew install xcodegen
+
+      - name: Generate Xcode project
+        working-directory: ios
+        run: xcodegen generate
+
+      - name: Run Swift package tests
+        working-directory: ios
+        run: swift test
+
+      - name: Build iOS app
+        working-directory: ios
+        run: |
+          xcodebuild \
+            -project BlackRussiaIOS.xcodeproj \
+            -scheme BlackRussiaIOS \
+            -sdk iphonesimulator \
+            -destination 'generic/platform=iOS Simulator' \
+            -configuration Debug \
+            CODE_SIGNING_ALLOWED=NO \
+            build

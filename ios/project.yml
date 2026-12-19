@@ -1,0 +1,24 @@
+name: BlackRussiaIOS
+options:
+  bundleIdPrefix: com.br
+settings:
+  base:
+    IPHONEOS_DEPLOYMENT_TARGET: "16.0"
+    SWIFT_VERSION: "5.9"
+    TARGETED_DEVICE_FAMILY: "1,2"
+packages:
+  BlackRussiaCore:
+    path: .
+targets:
+  BlackRussiaIOS:
+    type: application
+    platform: iOS
+    sources:
+      - BlackRussia
+    dependencies:
+      - package: BlackRussiaCore
+        product: BlackRussiaCore
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.br.ios
+        INFOPLIST_FILE: BlackRussia/Info.plist
