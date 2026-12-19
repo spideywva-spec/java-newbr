@@ -10,7 +10,8 @@ final class NativeGameBridge: NativeGameBridgeProtocol {
     func initialize(width: Int, height: Int, nick: String, parameters: Data) throws {
         engine.initialize(withNick: nick)
         engine.setParameters(parameters)
-        statusDelegate?.gameDidUpdateStatus("iOS native core initialized: \(width)x\(height)")
+        engine.connect(toHost: "94.198.51.12", port: 2603, nick: nick)
+        statusDelegate?.gameDidUpdateStatus("Подключение: 94.198.51.12:2603")
     }
 
     func resize(width: Int, height: Int) {
