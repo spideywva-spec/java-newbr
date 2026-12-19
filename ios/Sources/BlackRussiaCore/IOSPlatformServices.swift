@@ -1,12 +1,15 @@
 import Foundation
+#if os(iOS)
 import StoreKit
 import UserNotifications
+#endif
 
 public enum IOSPlatformServiceError: Error {
     case missingProduct
     case purchaseFailed
 }
 
+#if os(iOS)
 @available(iOS 15.0, *)
 public final class IOSStoreKitService {
     public init() {}
@@ -35,7 +38,9 @@ public final class IOSStoreKitService {
         }
     }
 }
+#endif
 
+#if os(iOS)
 public final class IOSNotificationService {
     public init() {}
 
@@ -45,6 +50,7 @@ public final class IOSNotificationService {
                 completion(granted)
             }
         }
+        #endif
     }
 
     public func schedule(title: String, body: String, seconds: Double = 1) {
