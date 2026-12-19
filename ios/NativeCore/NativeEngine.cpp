@@ -10,9 +10,9 @@
 #include <mutex>
 #include <vector>
 
-namespace BRNative {
-
 void gen_auth_key(char buf[260], char* auth_in);
+
+namespace BRNative {
 
 namespace {
 std::mutex g_rpcMutex;
@@ -143,7 +143,7 @@ void Engine::step() {
                 authChallenge.Read(challenge, challengeLength);
                 challenge[challengeLength] = '\0';
                 char authKey[260] = {};
-                gen_auth_key(authKey, challenge);
+                ::gen_auth_key(authKey, challenge);
 
                 RakNet::BitStream authResponse;
                 const std::uint8_t keyLength = static_cast<std::uint8_t>(std::strlen(authKey));
