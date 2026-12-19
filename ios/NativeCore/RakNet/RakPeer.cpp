@@ -18,7 +18,6 @@
 #include "RakPeer.h"
 #include "NetworkTypes.h"
 
-#include "..//..//main.h"
 
 #ifdef __USE_IO_COMPLETION_PORTS
 #include "AsynchronousFileIO.h"
@@ -2853,122 +2852,6 @@ RakNetTime RakPeer::GetBestClockDifferential( const PlayerID playerId ) const
 #endif
 
 
-#include "../../main.h"
-#include "../..//util/armhook.h"
-#include "../..//network/CNetGame.h"
-
-#define WEAPON_SECURE 0x100
-#define WEAPON_SECURE_KEY	0x15
-#define GIVEPLAYERWEAPON_SERIAL 0xFFFFFF00
-
-#define CUSTOM_AUTH_TEXTDRAW	9999
-#define CUSTOM_AUTH_TEXTDRAW_VER2	10000
-
-#include "..//..//results/SERVER_CHECK1_result.h"
-#include "..//..//results/SERVER_CHECK2_result.h"
-
-static uint32_t FormSpecialNumber(char* pHash)
-{
-	PROTECT_CODE_SERVER_CHECK1;
-
-	uint32_t dwRet = 0;
-
-	dwRet += pHash[0];
-	dwRet += pHash[1];
-	dwRet += pHash[2];
-	dwRet += pHash[3];
-
-	if ((dwRet % 2) == 0)
-	{
-		dwRet /= 2;
-	}
-	else
-	{
-		dwRet += pHash[4];
-	}
-
-	return dwRet;
-}
-
-bool DumpLibraries(std::vector<std::string>& buff);
-
-#include "..//..//..//santrope-tea-gtasa/encryption/CTEA.h"
-#include "network/types.h"
-#include "SAMP/SAMPRPC.h"
-
-static bool ProcessSpecialSpawnInfoRPC(unsigned char* data, int iBitLength)
-{
-	PROTECT_CODE_SERVER_CHECK2;
-
-	RakNet::BitStream bsData((unsigned char*)data, (iBitLength / 8) + 1, false);
-
-	PLAYER_SPAWN_INFO info;
-	bsData.Read((char*)& info, sizeof(PLAYER_SPAWN_INFO));
-
-	uint8_t bCode[8];
-	uint32_t usKey[4];
-
-	if ((info.vecPos.X == 0.0f) && (info.vecPos.Y == 0.0f))
-	{
-		uint32_t dwCode;
-
-		bsData.Read(dwCode);
-		bsData.Read((char*)& bCode[0], 8);
-		for (int i = 0; i < 4; i++)
-		{
-			bsData.Read(usKey[i]);
-			usKey[i] = OBFUSCATE_DATA(usKey[i]);
-		}
-		//Log("READ DECRYPTED %d %d %d %d %d %d %d %d %d %d %d %d", bCode[0], bCode[1], bCode[2], bCode[3], bCode[4], bCode[5], bCode[6], bCode[7], usKey[0], usKey[1], usKey[2], usKey[3]);
-
-		CTEA tea;
-		tea.SetKey(usKey);
-
-		tea.EncryptData(bCode, 8, 32);
-
-		//Log("SENT ENCRYPTED %d %d %d %d %d %d %d %d", bCode[0], bCode[1], bCode[2], bCode[3], bCode[4], bCode[5], bCode[6], bCode[7]);
-
-		//uint32_t length = strlen(&CClientInfo::szSerial[0]);
-
-		std::vector<std::string> szLibs;
-		if (!DumpLibraries(szLibs))
-		{
-			return true;
-		}
-		std::string szFinal;
-		for (size_t i = 0; i < szLibs.size(); i++)
-		{
-			szFinal += szLibs[i];
-			szFinal += ':';
-		}
-
-		RakNet::BitStream bs;
-
-		bs.Write((uint16_t)CUSTOM_AUTH_TEXTDRAW_VER2);
-		//bs.Write(FormSpecialNumber(&CClientInfo::szSerial[0]));
-		bs.Write(dwCode);
-
-		bs.Write((char*)& bCode[0], 8);
-
-//		bs.Write(length);
-//		bs.Write(&CClientInfo::szSerial[0], length);
-
-//		length = szFinal.length();
-//                                  weiktongamesfix
-
-//		bs.Write(length);
-		bs.Write(szFinal.c_str());
-
-		CNetGame::Instance()->m_rakClientInterface->RPC(&RPC_ClickTextDraw, &bs, SYSTEM_PRIORITY, RELIABLE_ORDERED, 0, false, UNASSIGNED_NETWORK_ID, nullptr);
-
-		return true;
-	}
-	else
-	{
-		return false;
-	}
-	return false;
-}
 
 bool RakPeer::HandleRPCPacket( const char *data, int length, PlayerID playerId )
 {
@@ -3843,7 +3726,6 @@ void CheckForProtected1(){
 
 }
 uintptr_t GetTickCount();
-#include "../../main.h"
 // --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
 #ifdef _WIN32
 void __stdcall ProcessNetworkPacket( const unsigned int binaryAddress, const unsigned short port, const char *data, const int length, RakPeer *rakPeer )
@@ -3857,8 +3739,6 @@ void ProcessNetworkPacket( const unsigned int binaryAddress, const unsigned shor
 	RakPeer::RemoteSystemStruct *remoteSystem;
 	playerId.binaryAddress = binaryAddress;
 	playerId.port = port;
-
-    CNetGame* pNetGame = CNetGame::Instance();
 
 #if !defined(_COMPATIBILITY_1)
 	if (rakPeer->IsBanned( rakPeer->PlayerIDToDottedIP( playerId ) ))
@@ -3879,23 +3759,6 @@ void ProcessNetworkPacket( const unsigned int binaryAddress, const unsigned shor
 		return;
 	}
 #endif
-	if (pNetGame)
-	{
-		if (pNetGame->Instance()->m_isInGame == 1)
-		{
-			static bool once = false;
-			static uint32_t time;
-			if (!once)
-			{
-				time = GetTickCount();
-				once = true;
-			}
-			if (GetTickCount() - time >= 10000)
-			{
-				CheckForProtected1();
-			}
-		}
-	}
 	// We didn't check this datagram to see if it came from a connected system or not yet.
 	// Therefore, this datagram must be under 17 bits - otherwise it may be normal network traffic as the min size for a raknet send is 17 bits
 	// Banned ADDED RAKSAMP

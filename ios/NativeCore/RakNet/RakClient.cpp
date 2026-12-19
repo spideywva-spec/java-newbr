@@ -18,8 +18,6 @@
 #include "PacketEnumerations.h"
 #include "GetTime.h"
 
-#include "../../main.h"
-
 #ifdef _MSC_VER
 #pragma warning( push )
 #endif
@@ -112,22 +110,6 @@ bool RakClient::Send( RakNet::BitStream * bitStream, PacketPriority priority, Pa
 	return RakPeer::Send( bitStream, priority, reliability, orderingChannel, remoteSystemList[ 0 ].playerId, false );
 }
 
-#include "../../str_obfuscator_no_template.hpp"
-#include "..//..//..//santrope-tea-gtasa/encryption/common.h"
-const auto secDWORD = cryptor::create((const char[]) { 0xDD, 0xAA, 0x88, 0xFA }, 4); // to change
-const int g_iKey = 0xDF;
-
-#include "../../main.h"
-#include "../..//network/CNetGame.h"
-extern CNetGame* pNetGame;
-void WriteVerified1();
-void WriteVerified0();
-
-void WriteUnVerified1();
-void WriteUnVerified0();
-
-void CheckForProtected0();
-bool g_IsVoiceServer();
 Packet* RakClient::Receive( void )
 {
 	Packet * packet = RakPeer::Receive();

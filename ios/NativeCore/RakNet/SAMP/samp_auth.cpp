@@ -1,5 +1,4 @@
 // https://github.com/P3ti/RakSAMP/blob/master/raknet/SAMP/samp_auth.cpp
-#include "..//..//..//main.h"
 
 #define endian_swap8(x) (x)
 #define endian_swap16(x) ((x>>8) | (x<<8))
