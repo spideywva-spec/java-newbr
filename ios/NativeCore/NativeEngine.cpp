@@ -124,15 +124,6 @@ bool Engine::sendJSON(std::int32_t guiID, const char *payload, std::size_t lengt
         return false;
     }
 
-    void Engine::sendTouch(int action, int pointerID, int x, int y) {
-        // Touch state is consumed by the iOS renderer/UI layer. This native hook
-        // preserves the Android JNILib.multiTouchEvent contract for future Metal input.
-        (void)action;
-        (void)pointerID;
-        (void)x;
-        (void)y;
-    }
-
     RakNet::BitStream stream;
     stream.Write(static_cast<std::uint8_t>(251));
     stream.Write(static_cast<std::uint8_t>(guiID));
@@ -144,6 +135,15 @@ bool Engine::sendJSON(std::int32_t guiID, const char *payload, std::size_t lengt
         RELIABLE_SEQUENCED,
         0
     );
+}
+
+void Engine::sendTouch(int action, int pointerID, int x, int y) {
+    // The Metal/UI renderer can consume these values directly. Keep the native
+    // bridge method as the Android JNILib.multiTouchEvent-compatible entry point.
+    (void)action;
+    (void)pointerID;
+    (void)x;
+    (void)y;
 }
 
 std::vector<unsigned char> Engine::takeLastPacket() {

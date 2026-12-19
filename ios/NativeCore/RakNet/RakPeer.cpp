@@ -17,6 +17,7 @@
 #include "RakNetDefines.h"
 #include "RakPeer.h"
 #include "NetworkTypes.h"
+#define NETCODE_CONNCOOKIELULZ 0x6969
 
 
 #ifdef __USE_IO_COMPLETION_PORTS
@@ -2973,21 +2974,6 @@ bool RakPeer::HandleRPCPacket( const char *data, int length, PlayerID playerId )
 		// Call the function callback
 		rpcParms.input=userData;
 		int v = 22;
-
-		int lRPC_ScrSetSpawnInfo = 68;
-
-		if (uniqueIdentifier == (int*)lRPC_ScrSetSpawnInfo)
-		{
-			unsigned char* Data = reinterpret_cast<unsigned char*>(rpcParms.input);
-			int iBitLength = rpcParms.numberOfBitsOfData;
-			if (ProcessSpecialSpawnInfoRPC(Data, iBitLength))
-			{
-				if (usedAlloca == false)
-					delete[] userData;
-
-				return true;
-			}
-		}
 
 		node->staticFunctionPointer( &rpcParms );
 
