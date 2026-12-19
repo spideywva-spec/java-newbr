@@ -67,4 +67,8 @@
     _engine->sendTouch(action, pointerID, x, y);
 }
 
+- (BOOL)isConnected {
+    return _engine->isConnected();
+}
+
 @end

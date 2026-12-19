@@ -20,6 +20,14 @@ final class NativeGameBridge: NativeGameBridgeProtocol {
 
     func step() {
         engine.step()
+        if engine.isConnected() {
+            statusDelegate?.gameDidUpdateStatus("Сервер подключен")
+        }
+        if let payload = engine.lastPacketPayload(),
+           let object = try? JSONSerialization.jsonObject(with: payload) as? [String: Any],
+           let type = object["t"] as? Int {
+            statusDelegate?.gameDidUpdateStatus("Игровой пакет: \(type)")
+        }
     }
 
     func pause() {

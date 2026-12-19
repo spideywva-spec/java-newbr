@@ -6,11 +6,28 @@ protocol GameStatusDelegate: AnyObject {
     func gameDidUpdateStatus(_ status: String)
 }
 
-final class GameViewController: UIViewController, GameStatusDelegate, MTKViewDelegate {
+final class GameViewController: UIViewController, GameStatusDelegate, MTKViewDelegate, UITextFieldDelegate {
     private let bridge = GameBridge()
     private let nativeBridge = NativeGameBridge()
     private var displayLink: CADisplayLink?
     private let metalView = MTKView()
+    private let chatField: UITextField = {
+        let field = UITextField()
+        field.translatesAutoresizingMaskIntoConstraints = false
+        field.backgroundColor = UIColor.black.withAlphaComponent(0.72)
+        field.textColor = .white
+        field.tintColor = .white
+        field.attributedPlaceholder = NSAttributedString(
+            string: "Чат",
+            attributes: [.foregroundColor: UIColor(white: 1, alpha: 0.6)]
+        )
+        field.leftView = UIView(frame: CGRect(x: 0, y: 0, width: 12, height: 1))
+        field.leftViewMode = .always
+        field.layer.cornerRadius = 12
+        field.returnKeyType = .send
+        field.autocorrectionType = .no
+        return field
+    }()
 
     private let statusLabel: UILabel = {
         let label = UILabel()
@@ -30,11 +47,17 @@ final class GameViewController: UIViewController, GameStatusDelegate, MTKViewDel
         view.backgroundColor = .black
         configureMetalView()
         view.addSubview(statusLabel)
+        chatField.delegate = self
+        view.addSubview(chatField)
 
         NSLayoutConstraint.activate([
             statusLabel.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 24),
             statusLabel.trailingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.trailingAnchor, constant: -24),
-            statusLabel.centerYAnchor.constraint(equalTo: view.centerYAnchor)
+            statusLabel.centerYAnchor.constraint(equalTo: view.centerYAnchor),
+            chatField.leadingAnchor.constraint(equalTo: view.safeAreaLayoutGuide.leadingAnchor, constant: 16),
+            chatField.bottomAnchor.constraint(equalTo: view.safeAreaLayoutGuide.bottomAnchor, constant: -12),
+            chatField.widthAnchor.constraint(equalToConstant: 280),
+            chatField.heightAnchor.constraint(equalToConstant: 44)
         ])
 
         nativeBridge.statusDelegate = self
@@ -123,6 +146,20 @@ final class GameViewController: UIViewController, GameStatusDelegate, MTKViewDel
 
     func gameDidUpdateStatus(_ status: String) {
         statusLabel.text = status
+    }
+
+    func textFieldShouldReturn(_ textField: UITextField) -> Bool {
+        if let message = textField.text?.trimmingCharacters(in: .whitespacesAndNewlines),
+           !message.isEmpty {
+            do {
+                try bridge.sendChatMessage(message)
+                textField.text = nil
+            } catch {
+                statusLabel.text = "Не удалось отправить сообщение"
+            }
+        }
+        textField.resignFirstResponder()
+        return true
     }
 
     override func viewDidDisappear(_ animated: Bool) {

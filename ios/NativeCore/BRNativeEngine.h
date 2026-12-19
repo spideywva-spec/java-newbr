@@ -13,5 +13,6 @@
 - (BOOL)sendJSONWithGuiID:(int32_t)guiID payload:(nonnull NSData *)payload;
 - (void)sendTouchWithAction:(int32_t)action pointerID:(int32_t)pointerID x:(int32_t)x y:(int32_t)y;
 - (nullable NSData *)lastPacketPayload;
+- (BOOL)isConnected;
 
 @end
