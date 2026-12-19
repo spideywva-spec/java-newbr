@@ -6,7 +6,7 @@ settings:
     IPHONEOS_DEPLOYMENT_TARGET: "16.0"
     SWIFT_VERSION: "5.9"
     TARGETED_DEVICE_FAMILY: "1,2"
-    CLANG_CXX_LANGUAGE_STANDARD: "c++17"
+    CLANG_CXX_LANGUAGE_STANDARD: "c++14"
     HEADER_SEARCH_PATHS: "$(SRCROOT)/NativeCore $(SRCROOT)/NativeCore/RakNet $(SRCROOT)/NativeCore/RakNet/SAMP"
     SWIFT_OBJC_BRIDGING_HEADER: "$(SRCROOT)/NativeCore/BlackRussia-Bridging-Header.h"
 packages:
