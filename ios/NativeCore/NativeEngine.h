@@ -23,6 +23,7 @@ public:
     bool sendJSON(std::int32_t guiID, const char *payload, std::size_t length);
     void sendTouch(int action, int pointerID, int x, int y);
     std::vector<unsigned char> takeLastPacket();
+    std::int32_t takeLastGuiID();
 
     bool isConnected() const;
 

@@ -37,4 +37,24 @@ final class GameBridgeTests: XCTestCase {
         let bridge = GameBridge()
         XCTAssertThrowsError(try bridge.initialize(width: 1920, height: 1080, nick: "Player"))
     }
+
+    func testUIRouterCachesPacketBeforeScreenOpens() {
+        let router = GameUIRouter()
+        XCTAssertNil(router.route(screenID: 80, object: ["messages": "hello"]))
+        XCTAssertEqual(router.cachedPackets(for: 80).count, 1)
+    }
+
+    func testUIRouterOpensAndClosesScreens() {
+        let router = GameUIRouter()
+        XCTAssertEqual(
+            router.route(screenID: 80, object: ["o": 1]),
+            GameUIEvent.open(screenID: 80, payload: ["o": 1])
+        )
+        XCTAssertTrue(router.isOpen(80))
+        XCTAssertEqual(
+            router.route(screenID: 80, object: ["c": 1]),
+            GameUIEvent.close(screenID: 80)
+        )
+        XCTAssertFalse(router.isOpen(80))
+    }
 }

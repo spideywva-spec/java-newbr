@@ -60,6 +60,10 @@
     if (payload.empty()) {
         return nil;
     }
+
+    - (int32_t)lastPacketGuiID {
+        return static_cast<int32_t>(_engine->takeLastGuiID());
+    }
     return [NSData dataWithBytes:payload.data() length:payload.size()];
 }
 

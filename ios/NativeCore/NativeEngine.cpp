@@ -17,6 +17,7 @@ struct Engine::Impl {
     std::string nick;
     std::string parameters;
     std::vector<unsigned char> lastPacket;
+    std::int32_t lastGuiID = -1;
     std::mutex packetMutex;
     bool paused = false;
 
@@ -82,6 +83,7 @@ void Engine::step() {
 
         if (packet->length > 3 && packet->data[0] == 251) {
             std::uint8_t guiID = packet->data[1];
+            impl->lastGuiID = guiID;
             std::uint16_t payloadLength =
                 static_cast<std::uint16_t>(packet->data[2]) |
                 (static_cast<std::uint16_t>(packet->data[3]) << 8);
@@ -151,6 +153,13 @@ std::vector<unsigned char> Engine::takeLastPacket() {
     std::vector<unsigned char> packet;
     packet.swap(impl->lastPacket);
     return packet;
+}
+
+std::int32_t Engine::takeLastGuiID() {
+    std::lock_guard<std::mutex> lock(impl->packetMutex);
+    std::int32_t guiID = impl->lastGuiID;
+    impl->lastGuiID = -1;
+    return guiID;
 }
 
 bool Engine::isConnected() const {

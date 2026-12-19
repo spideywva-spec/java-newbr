@@ -6,6 +6,7 @@ import BlackRussiaCore
 final class NativeGameBridge: NativeGameBridgeProtocol {
     weak var statusDelegate: GameStatusDelegate?
     private let engine = BRNativeEngine()
+    private let uiRouter = GameUIRouter()
 
     func initialize(width: Int, height: Int, nick: String, parameters: Data) throws {
         engine.initialize(withNick: nick)
@@ -24,9 +25,21 @@ final class NativeGameBridge: NativeGameBridgeProtocol {
             statusDelegate?.gameDidUpdateStatus("Сервер подключен")
         }
         if let payload = engine.lastPacketPayload(),
-           let object = try? JSONSerialization.jsonObject(with: payload) as? [String: Any],
-           let type = object["t"] as? Int {
-            statusDelegate?.gameDidUpdateStatus("Игровой пакет: \(type)")
+           let object = try? JSONSerialization.jsonObject(with: payload) as? [String: Any] {
+            let guiID = Int(engine.lastPacketGuiID())
+            if guiID >= 0,
+               let event = uiRouter.route(screenID: guiID, object: object) {
+                switch event {
+                case .open(let screenID, _):
+                    statusDelegate?.gameDidUpdateStatus("Открыт экран \(screenID)")
+                case .update(let screenID, _):
+                    statusDelegate?.gameDidUpdateStatus("Обновлён экран \(screenID)")
+                case .close(let screenID):
+                    statusDelegate?.gameDidUpdateStatus("Закрыт экран \(screenID)")
+                }
+            } else if let type = object["t"] as? Int {
+                statusDelegate?.gameDidUpdateStatus("Игровой пакет: \(type)")
+            }
         }
     }
 
