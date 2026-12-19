@@ -9,6 +9,7 @@ settings:
     CLANG_CXX_LANGUAGE_STANDARD: "c++14"
     HEADER_SEARCH_PATHS: "$(SRCROOT)/NativeCore $(SRCROOT)/NativeCore/RakNet $(SRCROOT)/NativeCore/RakNet/SAMP"
     SWIFT_OBJC_BRIDGING_HEADER: "$(SRCROOT)/NativeCore/BlackRussia-Bridging-Header.h"
+    GCC_PREPROCESSOR_DEFINITIONS: "RAKSAMP_CLIENT=1"
 packages:
   BlackRussiaCore:
     path: .
