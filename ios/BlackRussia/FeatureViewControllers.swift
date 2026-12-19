@@ -1,7 +1,7 @@
 import UIKit
 import BlackRussiaCore
 
-final class FeatureContainerViewController: UIViewController {
+class FeatureContainerViewController: UIViewController {
     let bridge: GameBridge
 
     init(bridge: GameBridge) {
