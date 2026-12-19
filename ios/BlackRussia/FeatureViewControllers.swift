@@ -125,6 +125,38 @@ final class RegistrationViewController: FeatureContainerViewController {
     }
 }
 
+final class GenericFeatureViewController: FeatureContainerViewController {
+    override func viewDidLoad() {
+        super.viewDidLoad()
+        view.backgroundColor = UIColor.black.withAlphaComponent(0.35)
+        let panel = makePanel()
+        let label = UILabel()
+        label.translatesAutoresizingMaskIntoConstraints = false
+        label.textColor = .white
+        label.textAlignment = .center
+        label.numberOfLines = 0
+        label.font = .boldSystemFont(ofSize: 20)
+        label.text = "Экран доступен по Android GUI-пакету"
+        panel.addSubview(label)
+        let close = makeButton("Закрыть", action: #selector(closeScreen))
+        panel.addSubview(close)
+        NSLayoutConstraint.activate([
+            label.topAnchor.constraint(equalTo: panel.topAnchor, constant: 24),
+            label.leadingAnchor.constraint(equalTo: panel.leadingAnchor, constant: 24),
+            label.trailingAnchor.constraint(equalTo: panel.trailingAnchor, constant: -24),
+            close.topAnchor.constraint(equalTo: label.bottomAnchor, constant: 22),
+            close.centerXAnchor.constraint(equalTo: panel.centerXAnchor),
+            close.widthAnchor.constraint(equalToConstant: 150),
+            close.heightAnchor.constraint(equalToConstant: 44),
+            close.bottomAnchor.constraint(equalTo: panel.bottomAnchor, constant: -24)
+        ])
+    }
+
+    @objc private func closeScreen() {
+        dismiss(animated: true)
+    }
+}
+
 final class ChatViewController: FeatureContainerViewController, UITableViewDataSource {
     private var model = ChatPacketModel()
     private let tableView = UITableView()
@@ -177,54 +209,6 @@ final class ChatViewController: FeatureContainerViewController, UITableViewDataS
             closeButton.widthAnchor.constraint(equalToConstant: 90),
             closeButton.heightAnchor.constraint(equalToConstant: 44)
         ])
-    }
-
-    final class GenericFeatureViewController: FeatureContainerViewController {
-        private static let names: [Int: String] = [
-            1:"Пластины", 2:"Заправка", 6:"Аренда", 11:"Серверы", 13:"Уведомления",
-            14:"Меню", 16:"Такси", 17:"Заказ такси", 18:"Рейтинг такси", 21:"Карта такси",
-            22:"Донат", 24:"Редактор SMI", 25:"Список игроков", 27:"Радиальное меню",
-            28:"Тюнинг", 30:"События", 33:"Инвентарь", 34:"Багажник", 35:"Баннер Black Pass",
-            36:"Социальные действия", 37:"Автошкола", 39:"Обучение", 40:"Ранения",
-            42:"Развлечения", 43:"Результат развлечений", 45:"Семья", 46:"Фракция",
-            47:"Настройки", 49:"Крафт", 50:"Спавн", 52:"Соцсеть", 56:"Электрик",
-            57:"Стример", 58:"Газонокосильщик", 59:"Рыбалка", 61:"YouTube",
-            63:"Взаимодействие с NPC", 64:"Хэллоуин", 65:"Активные задания",
-            66:"Админ-панель", 67:"Баннер SIM", 68:"Upgrade event", 69:"Подарки",
-            70:"Информация", 71:"Календарь", 72:"Оценка приложения", 73:"Кейсы",
-            74:"Награды BP", 75:"Tanpin", 76:"Видео", 77:"Маркетплейс",
-            79:"Кликер", 81:"Модульный диалог", 82:"Рейтинг"
-        ]
-
-        override func viewDidLoad() {
-            super.viewDidLoad()
-            view.backgroundColor = UIColor.black.withAlphaComponent(0.35)
-            let panel = makePanel()
-            let label = UILabel()
-            label.translatesAutoresizingMaskIntoConstraints = false
-            label.textColor = .white
-            label.textAlignment = .center
-            label.numberOfLines = 0
-            label.font = .boldSystemFont(ofSize: 20)
-            label.text = "Экран не полностью перенесён"
-            panel.addSubview(label)
-            let close = makeButton("Закрыть", action: #selector(closeScreen))
-            panel.addSubview(close)
-            NSLayoutConstraint.activate([
-                label.topAnchor.constraint(equalTo: panel.topAnchor, constant: 24),
-                label.leadingAnchor.constraint(equalTo: panel.leadingAnchor, constant: 24),
-                label.trailingAnchor.constraint(equalTo: panel.trailingAnchor, constant: -24),
-                close.topAnchor.constraint(equalTo: label.bottomAnchor, constant: 22),
-                close.centerXAnchor.constraint(equalTo: panel.centerXAnchor),
-                close.widthAnchor.constraint(equalToConstant: 150),
-                close.heightAnchor.constraint(equalToConstant: 44),
-                close.bottomAnchor.constraint(equalTo: panel.bottomAnchor, constant: -24)
-            ])
-        }
-
-        @objc private func closeScreen() {
-            dismiss(animated: true)
-        }
     }
 
     func tableView(_ tableView: UITableView, numberOfRowsInSection section: Int) -> Int {
