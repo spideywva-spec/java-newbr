@@ -1,5 +1,8 @@
 // https://github.com/P3ti/RakSAMP/blob/master/raknet/SAMP/samp_netencr.cpp
 
+#include <cstdint>
+#include <cstring>
+
 /*
 	Updated to 0.3.7 by P3ti
 */

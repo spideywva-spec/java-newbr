@@ -1,5 +1,9 @@
 // https://github.com/P3ti/RakSAMP/blob/master/raknet/SAMP/samp_auth.cpp
 
+#include <cstdint>
+#include <cstdio>
+#include <cstring>
+
 #define endian_swap8(x) (x)
 #define endian_swap16(x) ((x>>8) | (x<<8))
 #define endian_swap32(x) ((x>>24) | ((x<<8) & 0x00FF0000) | ((x>>8) & 0x0000FF00) | (x<<24))
