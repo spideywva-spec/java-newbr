@@ -30,10 +30,14 @@ final class NativeGameBridge: NativeGameBridgeProtocol {
             if guiID >= 0,
                let event = uiRouter.route(screenID: guiID, object: object) {
                 switch event {
-                case .open(let screenID, _):
+                case .open(let screenID, let payload):
                     statusDelegate?.gameDidUpdateStatus("Открыт экран \(screenID)")
-                case .update(let screenID, _):
+                    let values = payload.reduce(into: [String: Any]()) { $0[$1.key] = $1.value.base }
+                    statusDelegate?.gameDidOpenScreen(screenID, payload: values)
+                case .update(let screenID, let payload):
                     statusDelegate?.gameDidUpdateStatus("Обновлён экран \(screenID)")
+                    let values = payload.reduce(into: [String: Any]()) { $0[$1.key] = $1.value.base }
+                    statusDelegate?.gameDidUpdateScreen(screenID, payload: values)
                 case .close(let screenID):
                     statusDelegate?.gameDidUpdateStatus("Закрыт экран \(screenID)")
                 }

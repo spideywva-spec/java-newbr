@@ -74,4 +74,21 @@ final class GameBridgeTests: XCTestCase {
         let overlayIDs: Set<Int> = [3, 4, 5, 7, 8, 9, 10, 12, 15, 23, 26, 31, 41]
         XCTAssertEqual(overlayIDs.subtracting(registered), [])
     }
+
+    func testRegistrationPayloadEncoder() {
+        let model = RegistrationPacketModel(isRegistration: true)
+        XCTAssertEqual(model.outbound(type: 3)["t"] as? Int, 3)
+        XCTAssertEqual(model.outbound(type: 1, values: ["s": "test"])["s"] as? String, "test")
+    }
+
+    func testChatPacketModelUpdateAndSend() {
+        var model = ChatPacketModel()
+        model.apply(payload: [
+            "t": 2,
+            "tx": "hello"
+        ])
+        XCTAssertEqual(model.messages.count, 1)
+        XCTAssertEqual(model.messages.first?.text, "hello")
+        XCTAssertEqual(model.sendPayload(text: "world")["tx"] as? String, "world")
+    }
 }

@@ -4,6 +4,8 @@ import BlackRussiaCore
 
 protocol GameStatusDelegate: AnyObject {
     func gameDidUpdateStatus(_ status: String)
+    func gameDidOpenScreen(_ screenID: Int, payload: [String: Any]?)
+    func gameDidUpdateScreen(_ screenID: Int, payload: [String: Any]?)
 }
 
 final class GameViewController: UIViewController, GameStatusDelegate, MTKViewDelegate, UITextFieldDelegate {
@@ -146,6 +148,33 @@ final class GameViewController: UIViewController, GameStatusDelegate, MTKViewDel
 
     func gameDidUpdateStatus(_ status: String) {
         statusLabel.text = status
+    }
+
+    func gameDidOpenScreen(_ screenID: Int, payload: [String: Any]?) {
+        presentFeatureScreen(screenID, payload: payload)
+    }
+
+    func gameDidUpdateScreen(_ screenID: Int, payload: [String: Any]?) {
+        presentFeatureScreen(screenID, payload: payload)
+    }
+
+    private func presentFeatureScreen(_ screenID: Int, payload: [String: Any]?) {
+        if presentedViewController != nil {
+            return
+        }
+        if screenID == 38 {
+            let controller = RegistrationViewController(bridge: bridge)
+            controller.modalPresentationStyle = .overFullScreen
+            present(controller, animated: true)
+        } else if screenID == 80 {
+            let controller = ChatViewController(bridge: bridge)
+            controller.modalPresentationStyle = .overFullScreen
+            present(controller, animated: true)
+        } else {
+            let controller = GenericFeatureViewController(bridge: bridge)
+            controller.modalPresentationStyle = .overFullScreen
+            present(controller, animated: true)
+        }
     }
 
     func textFieldShouldReturn(_ textField: UITextField) -> Bool {
