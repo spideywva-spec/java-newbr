@@ -28,7 +28,57 @@ public enum GameUIScreen: Int, CaseIterable {
     case drivingSchool = 37
     case registration = 38
     case tutorial = 39
+    case woundSystem = 40
+    case entertainment = 42
+    case entertainmentFinal = 43
+    case family = 45
+    case fractions = 46
+    case settings = 47
+    case craft = 49
+    case spawnLocation = 50
+    case socialNetworkLink = 52
+    case electric = 56
+    case catchStreamer = 57
+    case gasman = 58
+    case fishing = 59
+    case youtube = 61
+    case interactionWithNpc = 63
+    case halloweenAward = 64
+    case activeTask = 65
+    case adminTools = 66
+    case simBanner = 67
+    case upgradeObjectEvent = 68
+    case gifts = 69
+    case panelInfo = 70
+    case calendar = 71
+    case rateApp = 72
+    case cases = 73
+    case bpRewards = 74
+    case tanpinBanner = 75
+    case videoPlayer = 76
+    case marketplace = 77
+    case radialMenu = 27
+    case blackPassBanner = 35
+    case clicker = 79
     case chat = 80
+    case moduleDialog = 81
+    case rating = 82
+}
+
+public enum GameUIOverlay: Int, CaseIterable {
+    case diner = 3
+    case hack = 4
+    case robbery = 5
+    case dialogWindow = 10
+    case fingerprint = 12
+    case dance = 15
+    case sawmill = 23
+    case captcha = 26
+    case miniGameEvent = 31
+    case vipAccount = 41
+    case wires = 7
+    case pipes = 8
+    case audio = 9
 }
 
 public final class GameUIRouter {

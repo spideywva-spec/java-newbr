@@ -57,4 +57,21 @@ final class GameBridgeTests: XCTestCase {
         )
         XCTAssertFalse(router.isOpen(80))
     }
+
+    func testAllAndroidFragmentRoutesAreRegistered() {
+        let registered = Set(GameUIScreen.allCases.map(\.rawValue))
+        let fragmentIDs: Set<Int> = [
+            49, 34, 33, 24, 28, 36, 45, 46, 50, 30, 14, 16, 18, 17, 25, 39, 35,
+            47, 52, 40, 27, 37, 22, 42, 43, 2, 56, 57, 61, 21, 63, 64, 65, 58,
+            59, 38, 66, 68, 67, 69, 70, 6, 1, 72, 71, 73, 74, 75, 76, 77, 11,
+            79, 80, 81, 82
+        ]
+        XCTAssertEqual(fragmentIDs.subtracting(registered), [])
+    }
+
+    func testLegacyOverlayRoutesAreRegistered() {
+        let registered = Set(GameUIOverlay.allCases.map(\.rawValue))
+        let overlayIDs: Set<Int> = [3, 4, 5, 7, 8, 9, 10, 12, 15, 23, 26, 31, 41]
+        XCTAssertEqual(overlayIDs.subtracting(registered), [])
+    }
 }
