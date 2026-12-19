@@ -40,7 +40,7 @@ public final class GameUIRouter {
     public func route(screenID: Int, object: [String: Any]) -> GameUIEvent? {
         let payload = object.reduce(into: [String: AnyHashable]()) { result, item in
             if let value = item.value as? any Hashable {
-                result[item.key] = value
+                result[item.key] = AnyHashable(value)
             }
         }
 
