@@ -5,26 +5,46 @@ import BlackRussiaCore
 /// Android JNI calls and ARM binaries are intentionally not reused.
 final class NativeGameBridge: NativeGameBridgeProtocol {
     weak var statusDelegate: GameStatusDelegate?
+    private let engine = BRNativeEngine()
 
     func initialize(width: Int, height: Int, nick: String, parameters: Data) throws {
-        statusDelegate?.gameDidUpdateStatus("iOS engine initialized: \(width)x\(height)")
+        engine.initialize(withNick: nick)
+        engine.setParameters(parameters)
+        statusDelegate?.gameDidUpdateStatus("iOS native core initialized: \(width)x\(height)")
     }
 
     func resize(width: Int, height: Int) {
         statusDelegate?.gameDidUpdateStatus("Viewport: \(width)x\(height)")
     }
 
-    func step() {}
-    func pause() {}
-    func resume() {}
+    func step() {
+        engine.step()
+    }
+
+    func pause() {
+        engine.pause()
+    }
+
+    func resume() {
+        engine.resume()
+    }
 
     func sendChatMessage(_ text: String) throws {
+        engine.sendChatMessage(text)
         statusDelegate?.gameDidUpdateStatus("Chat: \(text)")
     }
 
     func sendJSON(guiID: Int, payload: Data) throws {
+        engine.sendJSON(withGuiID: Int32(guiID), payload: payload)
         statusDelegate?.gameDidUpdateStatus("GUI \(guiID): JSON received")
     }
 
-    func sendTouch(action: Int, pointerID: Int, x: Int, y: Int) {}
+    func sendTouch(action: Int, pointerID: Int, x: Int, y: Int) {
+        engine.sendTouch(
+            withAction: Int32(action),
+            pointerID: Int32(pointerID),
+            x: Int32(x),
+            y: Int32(y)
+        )
+    }
 }
