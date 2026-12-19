@@ -126,6 +126,19 @@ final class RegistrationViewController: FeatureContainerViewController {
 }
 
 final class GenericFeatureViewController: FeatureContainerViewController {
+    private let screenID: Int
+    private let payload: [String: Any]?
+
+    init(bridge: GameBridge, screenID: Int, payload: [String: Any]? = nil) {
+        self.screenID = screenID
+        self.payload = payload
+        super.init(bridge: bridge)
+    }
+
+    required init?(coder: NSCoder) {
+        return nil
+    }
+
     override func viewDidLoad() {
         super.viewDidLoad()
         view.backgroundColor = UIColor.black.withAlphaComponent(0.35)
@@ -136,15 +149,26 @@ final class GenericFeatureViewController: FeatureContainerViewController {
         label.textAlignment = .center
         label.numberOfLines = 0
         label.font = .boldSystemFont(ofSize: 20)
-        label.text = "Экран доступен по Android GUI-пакету"
+        label.text = "Экран \(screenID)"
         panel.addSubview(label)
+        let payloadLabel = UILabel()
+        payloadLabel.translatesAutoresizingMaskIntoConstraints = false
+        payloadLabel.textColor = UIColor.white.withAlphaComponent(0.78)
+        payloadLabel.numberOfLines = 0
+        payloadLabel.font = .monospacedSystemFont(ofSize: 12, weight: .regular)
+        let entries = (payload ?? [:]).map { "\($0.key): \($0.value)" }.prefix(12)
+        payloadLabel.text = entries.isEmpty ? "Ожидание данных GUI-пакета" : entries.joined(separator: "\n")
+        panel.addSubview(payloadLabel)
         let close = makeButton("Закрыть", action: #selector(closeScreen))
         panel.addSubview(close)
         NSLayoutConstraint.activate([
             label.topAnchor.constraint(equalTo: panel.topAnchor, constant: 24),
             label.leadingAnchor.constraint(equalTo: panel.leadingAnchor, constant: 24),
             label.trailingAnchor.constraint(equalTo: panel.trailingAnchor, constant: -24),
-            close.topAnchor.constraint(equalTo: label.bottomAnchor, constant: 22),
+            payloadLabel.topAnchor.constraint(equalTo: label.bottomAnchor, constant: 16),
+            payloadLabel.leadingAnchor.constraint(equalTo: panel.leadingAnchor, constant: 24),
+            payloadLabel.trailingAnchor.constraint(equalTo: panel.trailingAnchor, constant: -24),
+            close.topAnchor.constraint(equalTo: payloadLabel.bottomAnchor, constant: 22),
             close.centerXAnchor.constraint(equalTo: panel.centerXAnchor),
             close.widthAnchor.constraint(equalToConstant: 150),
             close.heightAnchor.constraint(equalToConstant: 44),

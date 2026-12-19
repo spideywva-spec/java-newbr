@@ -171,7 +171,11 @@ final class GameViewController: UIViewController, GameStatusDelegate, MTKViewDel
             controller.modalPresentationStyle = .overFullScreen
             present(controller, animated: true)
         } else {
-            let controller = GenericFeatureViewController(bridge: bridge)
+            let controller = GenericFeatureViewController(
+                bridge: bridge,
+                screenID: screenID,
+                payload: payload
+            )
             controller.modalPresentationStyle = .overFullScreen
             present(controller, animated: true)
         }
